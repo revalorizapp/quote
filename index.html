@@ -166,6 +166,8 @@
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
   const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+  const SRC = (new URLSearchParams(location.search).get("src") || "").toLowerCase();
+  const FUENTE = SRC === "google" ? "Google" : (tg && tg.initData ? "Telegram" : (SRC || "Web"));
 
   // Plan Plata de referencia 2026, persona de 40 años (KFF)
   const BENCH = { FL:683, KS:670, NC:638, TN:711, TX:661, UT:640 };
@@ -321,7 +323,7 @@
     $("err2").textContent = "";
 
     const datos = new URLSearchParams({
-      fuente: "Telegram", nombre, telefono: tel, zip, ...Object.fromEntries(Object.entries(ultimo || {}).map(([k,v]) => [k, String(v)])),
+      fuente: FUENTE, nombre, telefono: tel, zip, ...Object.fromEntries(Object.entries(ultimo || {}).map(([k,v]) => [k, String(v)])),
       telegram_id: String(tgUser.id || ""), telegram_usuario: tgUser.username || ""
     });
 
